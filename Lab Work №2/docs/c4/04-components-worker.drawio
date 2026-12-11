@@ -1,0 +1,200 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="C4-L3 · Компоненты Tainder.Worker" id="04-components-worker">
+    <mxGraphModel dx="2942" dy="1685" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3100" pageHeight="1680" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=23;fontStyle=1;fontColor=#163451;strokeColor=none;fillColor=none;" value="C4-L3 · Компоненты Tainder.Worker" vertex="1">
+          <mxGeometry height="36" width="3052" x="24" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" parent="1" style="rounded=1;dashed=1;strokeColor=#8AA4BB;fillColor=none;html=1;verticalAlign=bottom;align=left;spacing=10;fontColor=#385A79;fontSize=15;movable=1;" value="Tainder.Worker [Container]" vertex="1">
+          <mxGeometry height="1650" width="2140" x="460" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Worker&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] .NET BackgroundService&lt;/span&gt;&lt;br&gt;&lt;br&gt;Периодически выбирает задания" vertex="1">
+          <mxGeometry height="120" width="480" x="1160" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="eval" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Обработка анализа&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] C# / Application Services&lt;/span&gt;&lt;br&gt;&lt;br&gt;TenderEvaluationProcessor,&lt;br&gt;TenderProcessingCoordinator · FR-05, 06" vertex="1">
+          <mxGeometry height="140" width="480" x="1160" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="prep" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Подготовка документов&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] C# / Application Services&lt;/span&gt;&lt;br&gt;&lt;br&gt;DocumentPreparationService,&lt;br&gt;DocumentTextExtractor · FR-05" vertex="1">
+          <mxGeometry height="140" width="380" x="1700" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="analyzer" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;ИИ-анализ и расчёт&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] C# / Domain + Application&lt;/span&gt;&lt;br&gt;&lt;br&gt;TenderAiAnalyzer, TenderRagService,&lt;br&gt;TenderScoringService · FR-05–07" vertex="1">
+          <mxGeometry height="140" width="380" x="1700" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="writer" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Результаты и PDF&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] C# / Application Services&lt;/span&gt;&lt;br&gt;&lt;br&gt;TenderEvaluationWriter, TenderReportService&lt;br&gt;FR-08" vertex="1">
+          <mxGeometry height="140" width="380" x="960" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="personal" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Персонализация&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] .NET BackgroundService / C#&lt;/span&gt;&lt;br&gt;&lt;br&gt;TenderPersonalizationWorker, JobProcessor&lt;br&gt;FR-04, 07" vertex="1">
+          <mxGeometry height="140" width="480" x="1160" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="schedule" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Поиск по расписанию&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] .NET BackgroundService / C#&lt;/span&gt;&lt;br&gt;&lt;br&gt;TenderSearchScheduleWorker, ScheduleRunner,&lt;br&gt;TenderSearchRunService · FR-01" vertex="1">
+          <mxGeometry height="140" width="480" x="1160" y="1160" as="geometry" />
+        </mxCell>
+        <mxCell id="kb" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Индексация базы знаний&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] .NET BackgroundService / C#&lt;/span&gt;&lt;br&gt;&lt;br&gt;AssistantKnowledgeIndexingWorker&lt;br&gt;Поддержка FR-11" vertex="1">
+          <mxGeometry height="140" width="480" x="1160" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="proposal" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Подготовка КП&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] C# / Application Services&lt;/span&gt;&lt;br&gt;&lt;br&gt;CommercialProposalProcessor, Calculator&lt;br&gt;Вне FR ЛР №1" vertex="1">
+          <mxGeometry height="140" width="480" x="1160" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="persist" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Доступ к данным&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] EF Core / Npgsql&lt;/span&gt;&lt;br&gt;&lt;br&gt;TainderDbContext,&lt;br&gt;ContextualAssistantDbContext" vertex="1">
+          <mxGeometry height="1440" width="300" x="500" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="integr" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#DCEBF9;strokeColor=#739BBE;fontColor=#173652;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Инфраструктурные адаптеры&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Component] C# / HttpClient, S3&lt;/span&gt;&lt;br&gt;&lt;br&gt;LLM, embeddings, Radar,&lt;br&gt;DocumentRendererClient, IObjectStorage" vertex="1">
+          <mxGeometry height="1440" width="300" x="2260" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#277CB8;strokeColor=#1E5C8D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Container] PostgreSQL 16 + pgvector&lt;/span&gt;&lt;br&gt;&lt;br&gt;Задания, результаты, NOTIFY" vertex="1">
+          <mxGeometry height="140" width="400" x="20" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#277CB8;strokeColor=#1E5C8D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;MinIO&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Container] S3&lt;/span&gt;&lt;br&gt;&lt;br&gt;Документы, отчёты, КП" vertex="1">
+          <mxGeometry height="120" width="360" x="2680" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="radar" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#277CB8;strokeColor=#1E5C8D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;TenderRadar&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Container] ASP.NET Core&lt;/span&gt;&lt;br&gt;&lt;br&gt;Поиск" vertex="1">
+          <mxGeometry height="120" width="360" x="2680" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="renderer" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#277CB8;strokeColor=#1E5C8D;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;Document Renderer&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[Container] Python / FastAPI&lt;/span&gt;&lt;br&gt;&lt;br&gt;Рендер DOCX" vertex="1">
+          <mxGeometry height="120" width="360" x="2680" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="ai" parent="1" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#687681;strokeColor=#53616B;fontColor=#FFFFFF;fontSize=14;align=center;verticalAlign=middle;spacing=7;" value="&lt;b&gt;ИИ-инференс&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:11px&quot;&gt;[External System]&lt;/span&gt;&lt;br&gt;&lt;br&gt;LLM / embeddings" vertex="1">
+          <mxGeometry height="120" width="360" x="2680" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" edge="1" parent="1" source="loop" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.5000000000;exitY=1.0000000000;exitPerimeter=0;entryX=0.5000000000;entryY=0.0000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="eval" value="in-process · ProcessPendingAsync">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-122.41" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="loop" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.5000000000;exitY=0.0000000000;exitPerimeter=0;entryX=0.5000000000;entryY=1.0000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="proposal" value="in-process · ProcessPendingAsync">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-122.41" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="eval" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.2857142857;exitPerimeter=0;entryX=0.529;entryY=0.998;entryPerimeter=0;strokeWidth=1.5;fontSize=13;entryDx=0;entryDy=0;" target="prep" value="in-process · извлечение текста">
+          <mxGeometry relative="1" x="-0.3339" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="1900" y="580" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="eval" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.7142857143;exitPerimeter=0;entryX=0.5263157895;entryY=0.0000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="analyzer" value="in-process · анализ">
+          <mxGeometry relative="1" x="-0.3157894736842105" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points">
+              <mxPoint x="1900" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="eval" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.1250000000;exitY=1.0000000000;exitPerimeter=0;entryX=0.6842105263;entryY=0.0000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="writer" value="in-process · сохранить результат">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-125.05" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="eval" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=1.0000000000;entryY=0.3333333333;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="persist" value="EF Core · очередь">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="prep" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=0.0000000000;entryY=0.1944444444;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="integr" value="in-process · файлы">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="analyzer" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=0.0000000000;entryY=0.4861111111;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="integr" value="in-process · LLM,&lt;br&gt;embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-28" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="writer" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=1.0000000000;entryY=0.4861111111;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="persist" value="EF Core · оценки,&lt;br&gt;ошибки">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-28" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="personal" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=1.0000000000;entryY=0.6250000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="persist" value="EF Core · задания, ранги">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="personal" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=0.0000000000;entryY=0.6250000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="integr" value="in-process · embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="schedule" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=1.0000000000;entryY=0.7638888889;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="persist" value="EF Core · расписания, runs">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="schedule" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=0.0000000000;entryY=0.7638888889;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="integr" value="in-process · поиск, валидация">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="kb" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=1.0000000000;entryY=0.9027777778;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="persist" value="EF Core · индекс">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="kb" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=0.0000000000;entryY=0.9027777778;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="integr" value="in-process · embeddings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="proposal" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=1.0000000000;entryY=0.0416666667;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="persist" value="EF Core · revisions">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="proposal" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.4285714286;exitPerimeter=0;entryX=0.0000000000;entryY=0.0416666667;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="integr" value="in-process · LLM, DOCX, S3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="persist" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=0.0000000000;exitY=0.5138888889;exitPerimeter=0;entryX=1.0000000000;entryY=0.4285714286;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="db" value="SQL/TCP ·&lt;br&gt;чтение и&lt;br&gt;запись">
+          <mxGeometry relative="1" x="-0.30000000000000004" as="geometry">
+            <mxPoint y="-36.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="integr" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.2083333333;exitPerimeter=0;entryX=0.0000000000;entryY=0.5000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="s3" value="HTTP/S3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="integr" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.3888888889;exitPerimeter=0;entryX=0.0000000000;entryY=0.5000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="radar" value="HTTP/REST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" edge="1" parent="1" source="integr" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.5694444444;exitPerimeter=0;entryX=0.0000000000;entryY=0.5000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="renderer" value="HTTP/REST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" edge="1" parent="1" source="integr" style="html=1;endArrow=block;endFill=1;strokeColor=#60758B;fontColor=#374C60;fontSize=11;labelBackgroundColor=#FFFFFF;rounded=0;edgeStyle=segmentEdgeStyle;orthogonal=1;exitX=1.0000000000;exitY=0.7500000000;exitPerimeter=0;entryX=0.0000000000;entryY=0.5000000000;entryPerimeter=0;strokeWidth=1.5;fontSize=13;" target="ai" value="HTTPS/REST">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-19.5" as="offset" />
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
